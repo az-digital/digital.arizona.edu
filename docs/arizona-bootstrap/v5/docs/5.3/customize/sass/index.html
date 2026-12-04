@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Utilize our source Sass files to take advantage of variables, maps, mixins, and functions to help you build faster and customize your project.">
 <meta name="author" content="Arizona Digital contributors">
-<meta name="generator" content="Hugo 0.167.0">
+<meta name="generator" content="Hugo 0.168.0">
 
 <meta name="docsearch:language" content="en">
 <meta name="docsearch:version" content="5.3">
@@ -478,7 +478,7 @@
     <main class="bd-main order-1">
       <div class="bd-intro pt-2 ps-lg-2">
         <div class="d-md-flex flex-md-row-reverse align-items-center justify-content-between">
-          <div class="mb-3 mb-md-0 d-flex text-nowrap"><a class="btn btn-sm btn-bd-light rounded-2" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/site/content/docs/5.3/customize/sass.md" title="View and edit this file on GitHub" target="_blank" rel="noopener">
+          <div class="mb-3 mb-md-0 d-flex text-nowrap"><a class="btn btn-sm btn-bd-light rounded-2" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/site/content/docs/5.3/customize/sass.md" title="View and edit this file on GitHub" target="_blank" rel="noopener">
                 View on GitHub
               </a></div>
           <h1 class="bd-title mb-0" id="content">Sass</h1>
@@ -536,7 +536,7 @@
         <p>Utilize our source Sass files to take advantage of variables, maps, mixins, and more.</p>
 <h2 id="using-arizona-bootstrap-as-a-dependency">Using Arizona Bootstrap as a dependency</h2>
 <p>Install Arizona Bootstrap from a GitHub release tag and add Sass to your project:</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">npm install github:az-digital/arizona-bootstrap#v5.3.0
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">npm install github:az-digital/arizona-bootstrap#v5.3.1
 </span></span><span class="line"><span class="cl">npm install --save-dev sass
 </span></span></code></pre></div><p>Bootstrap is a peer dependency. npm 7 and later install it automatically; with an older npm or Yarn 1, add <code>bootstrap</code> to your project yourself. If your project already uses a version of Bootstrap that doesn&rsquo;t match, npm stops with an error rather than installing a second copy. To include Arizona Bootstrap in your <code>scss/custom.scss</code>, use:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-scss" data-lang="scss"><span class="line"><span class="cl"><span class="c1">// Include any default variable overrides here.
@@ -688,7 +688,8 @@
 <h2 id="maps-and-loops">Maps and loops</h2>
 <p>Bootstrap includes a handful of Sass maps, key value pairs that make it easier to generate families of related CSS. We use Sass maps for our colors, grid breakpoints, and more. Just like Sass variables, all Sass maps include the <code>!default</code> flag and can be overridden and extended.</p>
 <p>Some of our Sass maps are merged into empty ones by default. This is done to allow easy expansion of a given Sass map, but comes at the cost of making <em>removing</em> items from a map slightly more difficult.</p>
-<p>Setting a map before the import replaces the whole map, not just the keys you list. This includes Arizona Bootstrap&rsquo;s own maps, such as <code>$headings-scale</code>: if you set it to <code>(1: (font-size: 3.5rem))</code>, <code>h1</code> loses its line height, weight and larger-screen sizes, and <code>h2</code> to <code>h6</code> fall back to Bootstrap&rsquo;s sizes. Copy the whole map from <code>scss/custom/_variables.scss</code> and change the values you need.</p>
+<p>Setting a map before the import replaces the whole map, not just the keys you list. Copy the whole map from Arizona Bootstrap or Bootstrap and change only the values you need.</p>
+<p>Heading sizes in <code>$headings-scale</code> come from the Arizona Digital design tokens and follow the university&rsquo;s brand guidelines, so avoid overriding them.</p>
 <h3 id="modify-map">Modify map</h3>
 <p>All variables in the <code>$theme-colors</code> map are defined as standalone variables. To modify an existing color in our <code>$theme-colors</code> map, add the following to your custom Sass file:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-scss" data-lang="scss"><span class="line"><span class="cl"><span class="nv">$primary</span><span class="o">:</span> <span class="mh">#0074d9</span><span class="p">;</span>
@@ -741,7 +742,7 @@
 <p><code>shift-color()</code> combines these two functions by shading the color if the weight is positive and tinting the color if the weight is negative.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_functions.scss">scss/_functions.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_functions.scss">scss/_functions.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -828,7 +829,7 @@
 <p>A shorthand mixin for the <code>prefers-color-scheme</code> media query is available with support for <code>light</code> and <code>dark</code> color schemes. See <a href="/arizona-bootstrap/v5/docs/5.3/customize/color-modes/">the color modes documentation</a> for information on our color mode mixin.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/mixins/_color-scheme.scss">scss/mixins/_color-scheme.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/mixins/_color-scheme.scss">scss/mixins/_color-scheme.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -890,7 +891,7 @@
           <li class="mb-2">Arizona Bootstrap is &copy; 2025 The Arizona Board of Regents on behalf of <a href="https://www.arizona.edu/">The University of Arizona</a>.</li>
           <li class="mb-2">Designed and built by members of the <a href="https://github.com/orgs/az-digital/people">Arizona Digital team</a>.</li>
           <li class="mb-2">Code licensed <a href="https://github.com/az-digital/arizona-bootstrap/blob/main/LICENSE" target="_blank" rel="license noopener">MIT</a>, docs <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener">CC BY 3.0</a>.</li>
-          <li class="mb-2">Currently v5.3.0.</li>
+          <li class="mb-2">Currently v5.3.1.</li>
         </ul>
       </div>
       <div class="col-6 col-lg-2 offset-lg-1 mb-3">

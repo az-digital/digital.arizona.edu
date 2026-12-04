@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Documentation and examples for Bootstrap&rsquo;s powerful, responsive navigation header, the navbar. Includes support for branding, navigation, and more, including support for our collapse plugin.">
 <meta name="author" content="Arizona Digital contributors">
-<meta name="generator" content="Hugo 0.167.0">
+<meta name="generator" content="Hugo 0.168.0">
 
 <meta name="docsearch:language" content="en">
 <meta name="docsearch:version" content="5.3">
@@ -478,7 +478,7 @@
     <main class="bd-main order-1">
       <div class="bd-intro pt-2 ps-lg-2">
         <div class="d-md-flex flex-md-row-reverse align-items-center justify-content-between">
-          <div class="mb-3 mb-md-0 d-flex text-nowrap"><a class="btn btn-sm btn-bd-light rounded-2" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/site/content/docs/5.3/components/navbar.md" title="View and edit this file on GitHub" target="_blank" rel="noopener">
+          <div class="mb-3 mb-md-0 d-flex text-nowrap"><a class="btn btn-sm btn-bd-light rounded-2" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/site/content/docs/5.3/components/navbar.md" title="View and edit this file on GitHub" target="_blank" rel="noopener">
                 View on GitHub
               </a></div>
           <h1 class="bd-title mb-0" id="content">Navbar</h1>
@@ -523,7 +523,7 @@
             <li><a href="#modal-menu-header">Modal Menu Header</a></li>
             <li><a href="#modal-menu-footer">Modal Menu Footer</a></li>
             <li><a href="#desktop-column-sync">Desktop Column Sync</a></li>
-            <li><a href="#mobile-menu">Mobile Menu</a></li>
+            <li><a href="#mobile-modal-display">Mobile Modal Display</a></li>
           </ul>
         </li>
         <li><a href="#fixed-top">Fixed Top</a></li>
@@ -1286,6 +1286,10 @@ The animation effect of this component is dependent on the <code>prefers-reduced
 <h2 id="az-navbar">AZ Navbar</h2>
 <p class="mt-4"><span class="badge badge-az-custom">Custom Arizona Bootstrap Styling</span></p>
 <p>Add <code>.navbar-az</code> to an existing <code>.navbar</code> to gain additional Brand-approved styling and gain support for a third level of navigation.</p>
+<div class="bd-callout bd-callout-warning">
+AZ Navbar does not have a corresponding mobile display: applications using AZ Navbar should provide their own menu display for mobile devices.
+</div>
+
 <div class="bd-example-snippet bd-code-snippet">
   <div class="bd-example m-0 border-0">
     
@@ -1324,10 +1328,10 @@ The animation effect of this component is dependent on the <code>prefers-reduced
             <li><a class="dropdown-item disabled" aria-disabled="true">Secondary Navigation - Disabled</a></li>
           </ul>
         </li>
-        <li class="nav-item" aria-hidden="true">
+        <li class="nav-item d-none d-lg-flex" aria-hidden="true">
           <span class="vr"></span>
         </li>
-        <li class="nav-item dropdown btn-group">
+        <li class="nav-item dropdown btn-group d-none d-lg-flex">
           <a class="nav-link" href="#">Split Dropdown</a>
           <button type="button" class="btn dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
             <span class="visually-hidden">Toggle Dropdown</span>
@@ -1368,14 +1372,10 @@ The animation effect of this component is dependent on the <code>prefers-reduced
   </div>
 </nav>
 
-  </div><div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-0 border-top border-bottom">
-        <small class="font-monospace text-body-secondary text-uppercase">html</small>
-        <div class="d-flex ms-auto">
-          <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
-            <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
-          </button>
-        </div>
-      </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar navbar-az navbar-expand&#34;</span><span class="p">&gt;</span>
+  </div>
+</div>
+
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar navbar-az navbar-expand&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;container-fluid&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;button&#34;</span> <span class="na">data-bs-toggle</span><span class="o">=</span><span class="s">&#34;collapse&#34;</span> <span class="na">data-bs-target</span><span class="o">=</span><span class="s">&#34;#navbarAz&#34;</span> <span class="na">aria-controls</span><span class="o">=</span><span class="s">&#34;navbarAz&#34;</span> <span class="na">aria-expanded</span><span class="o">=</span><span class="s">&#34;false&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Toggle navigation&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler-icon&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
@@ -1452,10 +1452,8 @@ The animation effect of this component is dependent on the <code>prefers-reduced
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span></span></span></code></pre></div>
-</div>
-
-<h2 id="az-navbar-fullscreen">AZ Navbar Fullscreen</h2>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+</span></span></code></pre></div><h2 id="az-navbar-fullscreen">AZ Navbar Fullscreen</h2>
 <p><span class="badge badge-az-experimental mt-0">Arizona Bootstrap Experimental Feature</span></p>
 <p>The fullscreen AZ Navbar navigation pattern presents a minimal, (non-modal) navbar with the option to toggle open a comprehensive, fullscreen menu as a modal. The non-modal element supports a <a href="#brand-1">logo (brand)</a>, a minimal <a href="#calls-to-action-menu">Call to Actions</a> menu, a <a href="#search">search</a> box, and a modal activation toggle. When the <a href="#modal-menu">modal menu</a> is open, the same <a href="#modal-menu-header">header elements</a> are supported along with a multicolumn, 3-tier deep menu structure, and support for modal <a href="#modal-menu-footer">footer menu bars</a>.</p>
 <p>To see a comprehensive example of this navigation experience, see the <a href="/arizona-bootstrap/v5/docs/5.3/examples/navbar-az-fullscreen/">Navbar AZ fullscreen</a> Example.</p>
@@ -1482,7 +1480,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
     <a class="navbar-brand" href="#">
       <img src="/arizona-bootstrap/v5/docs/5.3/assets/brand/arizona-bootstrap-logo-webheader-white.svg" alt="University of Arizona">
     </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#">
+    <button class="navbar-toggler" type="button">
       <span class="navbar-toggler-icon"></span>
     </button>
   </div>
@@ -1525,20 +1523,16 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
         </a>
       </li>
     </ul>
-    <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#">
+    <button class="navbar-toggler" type="button">
       <span class="navbar-toggler-icon"></span>
     </button>
   </div>
 </nav>
 
-  </div><div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-0 border-top border-bottom">
-        <small class="font-monospace text-body-secondary text-uppercase">html</small>
-        <div class="d-flex ms-auto">
-          <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
-            <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
-          </button>
-        </div>
-      </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar navbar-az-fullscreen&#34;</span><span class="p">&gt;</span>
+  </div>
+</div>
+
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar navbar-az-fullscreen&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;container-lg&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-nav navbar-az-fullscreen-actions d-none d-lg-flex ms-auto me-3&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">li</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
@@ -1561,17 +1555,18 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler-icon&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span></span></span></code></pre></div>
-</div>
-
-<h3 id="search">Search</h3>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+</span></span></code></pre></div><h3 id="search">Search</h3>
 <p>For standalone usage and full component guidance, see <a href="/arizona-bootstrap/v5/docs/5.3/components/search/">Search</a>.</p>
 <div class="bd-example-snippet bd-code-snippet">
   <div class="bd-example m-0 border-0">
     
 <nav class="navbar navbar-az-fullscreen">
   <div class="container-lg">
-    <form class="az-search ms-auto me-4" role="search">
+    <a class="navbar-brand invisible">
+      <img src="/arizona-bootstrap/v5/docs/5.3/assets/brand/arizona-bootstrap-logo-webheader-white.svg" alt="University of Arizona">
+    </a>
+    <form class="az-search ms-auto" role="search">
       <label class="visually-hidden" for="az-search">Search site</label>
       <div class="input-group d-none d-lg-flex">
         <input id="az-search" class="form-control" type="search" autocomplete="off" placeholder="Search" aria-label="Search site">
@@ -1583,22 +1578,18 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
         <span class="az-search-icon" aria-hidden="true"></span>
       </button>
     </form>
-    <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#">
+    <button class="navbar-toggler" type="button">
       <span class="navbar-toggler-icon"></span>
     </button>
   </div>
 </nav>
 
-  </div><div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-0 border-top border-bottom">
-        <small class="font-monospace text-body-secondary text-uppercase">html</small>
-        <div class="d-flex ms-auto">
-          <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
-            <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
-          </button>
-        </div>
-      </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar navbar-az-fullscreen&#34;</span><span class="p">&gt;</span>
+  </div>
+</div>
+
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar navbar-az-fullscreen&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;container-lg&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;az-search ms-auto me-4&#34;</span> <span class="na">role</span><span class="o">=</span><span class="s">&#34;search&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">form</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;az-search ms-auto ms-lg-0&#34;</span> <span class="na">role</span><span class="o">=</span><span class="s">&#34;search&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">label</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;visually-hidden&#34;</span> <span class="na">for</span><span class="o">=</span><span class="s">&#34;az-search&#34;</span><span class="p">&gt;</span>Search site<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;input-group d-none d-lg-flex&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">input</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;az-search&#34;</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;form-control&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;search&#34;</span> <span class="na">autocomplete</span><span class="o">=</span><span class="s">&#34;off&#34;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&#34;Search&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Search site&#34;</span><span class="p">&gt;</span>
@@ -1614,17 +1605,15 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler-icon&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span></span></span></code></pre></div>
-</div>
-
-<h3 id="modal-menu">Modal Menu</h3>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+</span></span></code></pre></div><h3 id="modal-menu">Modal Menu</h3>
 <p>Opening the <code>.navbar-toggler</code> launches a <code>.modal-fullscreen</code> dialog containing up to three tiers of navigation, each level built with Bootstrap&rsquo;s <a href="/arizona-bootstrap/v5/docs/5.3/components/collapse/">Collapse</a> plugin.</p>
 <div class="bd-example-snippet bd-code-snippet">
   <div class="bd-example m-0 border-0">
     
 <nav class="navbar navbar-az-fullscreen">
   <div class="container-lg">
-    <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="modal" data-bs-target="#navbar-az-fullscreen-menu">
+    <button class="navbar-toggler" type="button" data-bs-toggle="modal" data-bs-target="#navbar-az-fullscreen-menu" aria-controls="navbar-az-fullscreen-menu" aria-label="Open site menu">
       <span class="navbar-toggler-icon"></span>
     </button>
   </div>
@@ -1636,7 +1625,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
       <div class="modal-header">
         <div class="navbar navbar-az-fullscreen">
           <div class="container-lg">
-            <button class="navbar-toggler ms-auto" type="button" data-bs-dismiss="modal" aria-label="Close site menu">
+            <button class="navbar-toggler" type="button" data-bs-dismiss="modal" aria-label="Close site menu">
               <span class="navbar-toggler-icon" aria-hidden="true"></span>
             </button>
           </div>
@@ -1715,27 +1704,30 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
             </div>
             <div id="navbar-az-fullscreen-nav-mobile-col" class="col-12 d-lg-none">
               <!-- initial mobile nav items -->
-              <div class="navbar-az-fullscreen-modal-menu-nav-col col-12">
-                <nav class="nav navbar-az-fullscreen-nav-primary" aria-label="Main navigation sections">
-                  <div class="nav-item">
-                    <a class="nav-link" href="#">
-                      <span class="nav-link-text">Home</span>
-                    </a>
-                    <button class="btn nav-toggle nav-toggle-separated collapsed" type="button" data-az-menu-element="#navbar-az-fullscreen-primary-submenu" aria-controls="navbar-az-fullscreen-nav-mobile-col" aria-label="Toggle Home submenu">
-                      <span class="nav-toggle-icon" aria-hidden="true"></span>
-                    </button>
-                  </div>
-                  <div class="nav-item">
-                    <a class="nav-link" href="#">
-                      <span class="nav-link-text">Features</span>
-                    </a>
-                  </div>
-                  <div class="nav-item">
-                    <a class="nav-link" href="#">
-                      <span class="nav-link-text">Pricing</span>
-                    </a>
-                  </div>
-                </nav>
+              <div class="navbar-az-fullscreen-nav-mobile-menu-container">
+                <div class="navbar-az-fullscreen-modal-menu-nav-col navbar-az-fullscreen-modal-menu-nav-col-primary col-lg-4">
+                  <div class="navbar-az-fullscreen-nav-mobile-menu-list-top"></div>
+                  <nav class="nav navbar-az-fullscreen-nav-primary" aria-label="Main navigation sections">
+                    <div class="nav-item">
+                      <a class="nav-link" href="#">
+                        <span class="nav-link-text">Home</span>
+                      </a>
+                      <button class="btn nav-toggle nav-toggle-separated collapsed" type="button" data-az-menu-element="#navbar-az-fullscreen-primary-submenu" aria-controls="navbar-az-fullscreen-nav-mobile-col" aria-label="Toggle Home submenu">
+                        <span class="nav-toggle-icon" aria-hidden="true"></span>
+                      </button>
+                    </div>
+                    <div class="nav-item">
+                      <a class="nav-link" href="#">
+                        <span class="nav-link-text">Features</span>
+                      </a>
+                    </div>
+                    <div class="nav-item">
+                      <a class="nav-link" href="#">
+                        <span class="nav-link-text">Pricing</span>
+                      </a>
+                    </div>
+                  </nav>
+                </div>
               </div>
             </div>
           </div>
@@ -1754,7 +1746,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
         </div>
       </div><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar navbar-az-fullscreen&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;container-lg&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler ms-auto&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;button&#34;</span> <span class="na">data-bs-toggle</span><span class="o">=</span><span class="s">&#34;modal&#34;</span> <span class="na">data-bs-target</span><span class="o">=</span><span class="s">&#34;#navbar-az-fullscreen-menu&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;button&#34;</span> <span class="na">data-bs-toggle</span><span class="o">=</span><span class="s">&#34;modal&#34;</span> <span class="na">data-bs-target</span><span class="o">=</span><span class="s">&#34;#navbar-az-fullscreen-menu&#34;</span> <span class="na">aria-controls</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-menu&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Open site menu&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler-icon&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -1766,7 +1758,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;modal-header&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar navbar-az-fullscreen&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;container-lg&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler ms-auto&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;button&#34;</span> <span class="na">data-bs-dismiss</span><span class="o">=</span><span class="s">&#34;modal&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Close site menu&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;button&#34;</span> <span class="na">data-bs-dismiss</span><span class="o">=</span><span class="s">&#34;modal&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Close site menu&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-toggler-icon&#34;</span> <span class="na">aria-hidden</span><span class="o">=</span><span class="s">&#34;true&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -1845,27 +1837,30 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 </span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-nav-mobile-col&#34;</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;col-12 d-lg-none&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">              <span class="c">&lt;!-- initial mobile nav items --&gt;</span>
-</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-modal-menu-nav-col col-12&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                <span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav navbar-az-fullscreen-nav-primary&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Main navigation sections&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Home<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;btn nav-toggle nav-toggle-separated collapsed&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;button&#34;</span> <span class="na">data-az-menu-element</span><span class="o">=</span><span class="s">&#34;#navbar-az-fullscreen-primary-submenu&#34;</span> <span class="na">aria-controls</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-nav-mobile-col&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Toggle Home submenu&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-toggle-icon&#34;</span> <span class="na">aria-hidden</span><span class="o">=</span><span class="s">&#34;true&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Features<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                      <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Pricing<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-nav-mobile-menu-container&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-modal-menu-nav-col navbar-az-fullscreen-modal-menu-nav-col-primary col-lg-4&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-nav-mobile-menu-list-top&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav navbar-az-fullscreen-nav-primary&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Main navigation sections&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                      <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Home<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                      <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                      <span class="p">&lt;</span><span class="nt">button</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;btn nav-toggle nav-toggle-separated collapsed&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;button&#34;</span> <span class="na">data-az-menu-element</span><span class="o">=</span><span class="s">&#34;#navbar-az-fullscreen-primary-submenu&#34;</span> <span class="na">aria-controls</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-nav-mobile-col&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Toggle Home submenu&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-toggle-icon&#34;</span> <span class="na">aria-hidden</span><span class="o">=</span><span class="s">&#34;true&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                      <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                      <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Features<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                      <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                      <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                        <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Pricing<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                      <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">                <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">              <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -1936,26 +1931,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
         <div class="navbar-az-fullscreen-modal-menu container-lg">
           <div class="row g-0">
             <div class="col d-none d-lg-flex position-relative" id="az-navbar-az-fullscreen-primary-accordion-header"></div>
-            <div id="navbar-az-fullscreen-nav-mobile-col-header" class="col-12 d-lg-none">
-              <!-- call-to-action items -->
-              <ul class="navbar-nav navbar-az-fullscreen-actions">
-                <li class="nav-item">
-                  <a class="nav-link" href="#">
-                    <span class="nav-link-text">Apply</span>
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#">
-                    <span class="nav-link-text">Visit</span>
-                  </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="#">
-                    <span class="nav-link-text">Give</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
+            <div id="navbar-az-fullscreen-nav-mobile-col-header-example" class="col-12 d-lg-none"></div>
           </div>
         </div>
       </div>
@@ -2021,26 +1997,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 </span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-modal-menu container-lg&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">          <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;row g-0&#34;</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;col d-none d-lg-flex position-relative&#34;</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;az-navbar-az-fullscreen-primary-accordion-header&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-nav-mobile-col-header&#34;</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;col-12 d-lg-none&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">              <span class="c">&lt;!-- call-to-action items --&gt;</span>
-</span></span><span class="line"><span class="cl">              <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-nav navbar-az-fullscreen-actions&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                <span class="p">&lt;</span><span class="nt">li</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Apply<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                <span class="p">&lt;</span><span class="nt">li</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Visit<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                <span class="p">&lt;</span><span class="nt">li</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-item&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;#&#34;</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                    <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-link-text&#34;</span><span class="p">&gt;</span>Give<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                  <span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">                <span class="p">&lt;/</span><span class="nt">li</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">              <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
-</span></span><span class="line"><span class="cl">            <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-nav-mobile-col-header&#34;</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;col-12 d-lg-none&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -2048,7 +2005,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span></code></pre></div><h4 id="modal-menu-footer">Modal Menu Footer</h4>
-<p>Up to two <code>.modal-footer</code> bars can present secondary, audience-based link groups below the primary menu columns, using the <code>#navbar-az-fullscreen-modal-footer-top</code> and <code>#navbar-az-fullscreen-modal-footer-bottom</code> ids shown below. If you only need one footer bar, use the <code>-top</code> id to retain the overflow fade effect above it; omit both if your menu doesn&rsquo;t need footer link groups.</p>
+<p>Up to two <code>.modal-footer</code> bars can present secondary, audience-based link groups below the primary menu columns, using the <code>#navbar-az-fullscreen-modal-footer-top</code> and <code>#navbar-az-fullscreen-modal-footer-bottom</code> ids shown below.</p>
 <div class="bd-example-snippet bd-code-snippet">
   <div class="bd-example m-0 border-0">
     
@@ -2115,6 +2072,14 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
               </ul>
           </div>
         </nav>
+        <button type="button" class="btn navbar navbar-az-fullscreen-mobile-footer-btn d-lg-none" aria-controls="navbar-az-fullscreen-nav-mobile-col-footer" aria-label="Toggle Resources by Audience submenu" data-az-menu-element="#navbar-az-fullscreen-modal-footer-top">
+          <span class="navbar-az-fullscreen-mobile-footer-btn-text">
+            <span class="h2 navbar-brand">Resources by Audience</span>
+          </span>
+          <span class="nav-toggle collapsed navbar-az-fullscreen-mobile-footer-btn-icon">
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -2190,6 +2155,14 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 </span></span><span class="line"><span class="cl">              <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">        <span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;</span><span class="nt">button</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;button&#34;</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;btn navbar navbar-az-fullscreen-mobile-footer-btn d-lg-none&#34;</span> <span class="na">aria-controls</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-nav-mobile-col-footer&#34;</span> <span class="na">aria-label</span><span class="o">=</span><span class="s">&#34;Toggle Resources by Audience submenu&#34;</span> <span class="na">data-az-menu-element</span><span class="o">=</span><span class="s">&#34;#navbar-az-fullscreen-modal-footer-top&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;navbar-az-fullscreen-mobile-footer-btn-text&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;h2 navbar-brand&#34;</span><span class="p">&gt;</span>Resources by Audience<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-toggle collapsed navbar-az-fullscreen-mobile-footer-btn-icon&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;nav-toggle-icon&#34;</span> <span class="na">aria-hidden</span><span class="o">=</span><span class="s">&#34;true&#34;</span><span class="p">&gt;&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">          <span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">        <span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">      <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
 </span></span><span class="line"><span class="cl">  <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
@@ -2199,8 +2172,13 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <h4 id="desktop-column-sync">Desktop Column Sync</h4>
 <p>On desktop viewports (<code>lg</code> and above), the fullscreen modal synchronizes the height of the visible primary, secondary, and tertiary navigation columns to the tallest visible navigation column. This keeps column separators aligned while preserving independent scrolling within each column when content exceeds the available modal body height.</p>
 <p>This behavior is initialized by <code>enableNavbarAzFullscreen()</code> and is included automatically in the bundled Arizona Bootstrap JavaScript builds. If you assemble the component markup manually, keep the primary column on <code>.navbar-az-fullscreen-modal-menu-nav-col-primary</code> and apply <code>.navbar-az-fullscreen-nav-secondary</code> and <code>.navbar-az-fullscreen-nav-tertiary</code> to secondary and tertiary nav lists so the desktop synchronization logic can target the active columns correctly.</p>
-<h4 id="mobile-menu">Mobile Menu</h4>
-<p>Documentation coming soon.</p>
+<h4 id="mobile-modal-display">Mobile Modal Display</h4>
+<p>On mobile devices, the fullscreen modal has a different presentation, enabled by the <code>enableNavbarAzFullscreenMobileNav()</code> JavaScript included with Arizona Bootstrap:</p>
+<ul>
+<li>The Calls to Action menu is displayed below the search box instead of next to the menu toggle button.</li>
+<li>The menu is converted from a three-column collapsible menu to a paged display of the same three tiers of menu items. This display is enabled by JavaScript which parses the existing HTML for the desktop menu items. When the user scrolls a long list of menu items, a custom scroll shadow appears at the top of the list.</li>
+<li>The footer menus are converted to additional menu pages, accessible from footer buttons at the bottom of the modal.</li>
+</ul>
 <h3 id="fixed-top">Fixed Top</h3>
 <p>To fix the non-modal AZ Navbar Fullscreen to the top of the viewport, add Bootstrap&rsquo;s <code>.fixed-top</code> class to <code>.navbar-az-fullscreen</code>.</p>
 <p>Because fixed navbars are removed from normal document flow, also add <code>.navbar-az-fullscreen-fixed-top-offset</code> to your main content wrapper so page content does not render underneath the navbar.</p>
@@ -2247,7 +2225,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>The <code>--az-navbar-fullscreen-height</code> token is available globally on <code>:root</code> for page-level layout rules such as fixed-top content offsets. The remaining fullscreen navbar variables continue to be scoped to the <code>.navbar-az-fullscreen</code> custom class.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/custom/_navbar-fullscreen.scss">custom/_navbar-fullscreen.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/custom/_navbar-fullscreen.scss">custom/_navbar-fullscreen.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -2287,7 +2265,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>On the <code>.navbar-az-fullscreen-actions</code> custom class:</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/custom/_navbar-fullscreen.scss">custom/_navbar-fullscreen.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/custom/_navbar-fullscreen.scss">custom/_navbar-fullscreen.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -2307,7 +2285,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>The <code>.az-search</code> component is defined separately (see <a href="/arizona-bootstrap/v5/docs/5.3/components/search/">Search</a>), but AZ Navbar Fullscreen overrides several of its CSS variables within <code>.navbar-az-fullscreen</code> and <code>.modal-header .az-search</code> contexts to fit the fullscreen layout:</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/custom/_search.scss">custom/_search.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/custom/_search.scss">custom/_search.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -2332,7 +2310,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>On the <code>.navbar-az-fullscreen-modal</code> custom class:</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/custom/_navbar-fullscreen.scss">custom/_navbar-fullscreen.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/custom/_navbar-fullscreen.scss">custom/_navbar-fullscreen.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -2365,7 +2343,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>On the <code>.navbar-az-fullscreen-modal-menu</code> custom class:</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/custom/_navbar-fullscreen.scss">custom/_navbar-fullscreen.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/custom/_navbar-fullscreen.scss">custom/_navbar-fullscreen.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -3131,7 +3109,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>As part of Bootstrap&rsquo;s evolving CSS variables approach, navbars now use local CSS variables on <code>.navbar</code> for enhanced real-time customization. Values for the CSS variables are set via Sass, so Sass customization is still supported, too.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_navbar.scss">scss/_navbar.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_navbar.scss">scss/_navbar.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -3160,7 +3138,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>Some additional CSS variables are also present on <code>.navbar-nav</code>:</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_navbar.scss">scss/_navbar.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_navbar.scss">scss/_navbar.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -3176,7 +3154,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>Customization through CSS variables can be seen on the <code>.navbar-dark</code> class where we override specific values without adding duplicate CSS selectors.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_navbar.scss">scss/_navbar.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_navbar.scss">scss/_navbar.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -3194,7 +3172,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>Variables for all navbars:</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_variables.scss">scss/_variables.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_variables.scss">scss/_variables.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -3232,7 +3210,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p>Variables for the <a href="#color-schemes">dark navbar</a>:</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_variables.scss">scss/_variables.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_variables.scss">scss/_variables.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -3252,7 +3230,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
 <p><a href="#responsive-behaviors">Responsive navbar expand/collapse classes</a> (e.g., <code>.navbar-expand-lg</code>) are combined with the <code>$breakpoints</code> map and generated through a loop in <code>scss/_navbar.scss</code>.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_navbar.scss">scss/_navbar.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_navbar.scss">scss/_navbar.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -3369,7 +3347,7 @@ AZ Navbar Fullscreen requires both the <strong>Proxima Nova Condensed</strong> a
           <li class="mb-2">Arizona Bootstrap is &copy; 2025 The Arizona Board of Regents on behalf of <a href="https://www.arizona.edu/">The University of Arizona</a>.</li>
           <li class="mb-2">Designed and built by members of the <a href="https://github.com/orgs/az-digital/people">Arizona Digital team</a>.</li>
           <li class="mb-2">Code licensed <a href="https://github.com/az-digital/arizona-bootstrap/blob/main/LICENSE" target="_blank" rel="license noopener">MIT</a>, docs <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener">CC BY 3.0</a>.</li>
-          <li class="mb-2">Currently v5.3.0.</li>
+          <li class="mb-2">Currently v5.3.1.</li>
         </ul>
       </div>
       <div class="col-6 col-lg-2 offset-lg-1 mb-3">

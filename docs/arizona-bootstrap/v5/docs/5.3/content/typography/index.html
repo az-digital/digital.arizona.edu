@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Documentation and examples for Bootstrap typography, including global settings, headings, body text, lists, and more.">
 <meta name="author" content="Arizona Digital contributors">
-<meta name="generator" content="Hugo 0.167.0">
+<meta name="generator" content="Hugo 0.168.0">
 
 <meta name="docsearch:language" content="en">
 <meta name="docsearch:version" content="5.3">
@@ -478,7 +478,7 @@
     <main class="bd-main order-1">
       <div class="bd-intro pt-2 ps-lg-2">
         <div class="d-md-flex flex-md-row-reverse align-items-center justify-content-between">
-          <div class="mb-3 mb-md-0 d-flex text-nowrap"><a class="btn btn-sm btn-bd-light rounded-2" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/site/content/docs/5.3/content/typography.md" title="View and edit this file on GitHub" target="_blank" rel="noopener">
+          <div class="mb-3 mb-md-0 d-flex text-nowrap"><a class="btn btn-sm btn-bd-light rounded-2" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/site/content/docs/5.3/content/typography.md" title="View and edit this file on GitHub" target="_blank" rel="noopener">
                 View on GitHub
               </a></div>
           <h1 class="bd-title mb-0" id="content">Typography</h1>
@@ -500,6 +500,7 @@
     <li><a href="#global-settings">Global settings</a></li>
     <li><a href="#headings">Headings</a>
       <ul>
+        <li><a href="#heading-sizes">Heading sizes</a></li>
         <li><a href="#mixed-headings">Mixed headings</a></li>
         <li><a href="#serif-headings">Serif headings</a></li>
         <li><a href="#switching-a-single-headings-font-without-a-wrapper">Switching a single heading&rsquo;s font without a wrapper</a></li>
@@ -625,6 +626,52 @@
 </span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">p</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;h6&#34;</span><span class="p">&gt;</span>h6. Bootstrap heading<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span></span></span></code></pre></div>
 </div>
 
+<h3 id="heading-sizes">Heading sizes</h3>
+<p><span class="badge badge-az-custom">Custom Arizona Bootstrap Styling</span></p>
+<p>Heading sizes come from the Arizona Digital design tokens. They are fluid: each heading grows smoothly from its mobile size at the <code>sm</code> breakpoint (576px) to its desktop size at the <code>xl</code> breakpoint (1200px). Headings in Garamond Premier Pro (see <a href="#mixed-headings">mixed headings</a> and <a href="#serif-headings">serif headings</a> below) use their own, slightly larger scale. All headings are semibold (600).</p>
+<div class="table-responsive"><table class="table">
+	<thead>
+			<tr>
+					<th>Heading</th>
+					<th>Proxima Nova, mobile → desktop</th>
+					<th>Garamond Premier Pro, mobile → desktop</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><code>&lt;h1&gt;</code></td>
+					<td>36px / 44px → 44px / 52px</td>
+					<td>40px / 48px → 48px / 56px</td>
+			</tr>
+			<tr>
+					<td><code>&lt;h2&gt;</code></td>
+					<td>32px / 40px → 38px / 46px</td>
+					<td>36px / 44px → 42px / 50px</td>
+			</tr>
+			<tr>
+					<td><code>&lt;h3&gt;</code></td>
+					<td>28px / 36px → 32px / 40px</td>
+					<td>32px / 40px → 36px / 44px</td>
+			</tr>
+			<tr>
+					<td><code>&lt;h4&gt;</code></td>
+					<td>26px / 34px → 28px / 36px</td>
+					<td>28px / 36px → 30px / 38px</td>
+			</tr>
+			<tr>
+					<td><code>&lt;h5&gt;</code></td>
+					<td>22px / 30px</td>
+					<td>24px / 32px</td>
+			</tr>
+			<tr>
+					<td><code>&lt;h6&gt;</code></td>
+					<td>18px / 26px</td>
+					<td>20px / 28px</td>
+			</tr>
+	</tbody>
+</table></div>
+
+<p>Sizes are shown as font size / line height.</p>
 <h3 id="mixed-headings">Mixed headings</h3>
 <p><span class="badge badge-az-custom">Custom Arizona Bootstrap Class</span></p>
 <p>Add the <code>.az-headings-mixed</code> class to a container (such as <code>&lt;body&gt;</code> or any wrapping element) to switch that container&rsquo;s <code>&lt;h1&gt;</code>-<code>&lt;h3&gt;</code> and <code>.h1</code>-<code>.h3</code> to the serif type stack, leaving <code>&lt;h4&gt;</code>-<code>&lt;h6&gt;</code> and <code>.h4</code>-<code>.h6</code> on Proxima Nova.</p>
@@ -657,7 +704,7 @@
 </span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span></span></span></code></pre></div>
 </div>
 
-<p><code>.h1</code> through <code>.h6</code> classes can also be used in place of the associated HTML element within a container using <code>.az-headings-mixed</code>.</p>
+<p><code>.h1</code> through <code>.h6</code> classes can also be used in place of the associated HTML element within a container using <code>.az-headings-mixed</code>. The class decides both the font and the size, so <code>&lt;h2 class=&quot;h4&quot;&gt;</code> uses Proxima Nova at the <code>&lt;h4&gt;</code> size, and <code>&lt;h4 class=&quot;h2&quot;&gt;</code> uses the serif type stack at the <code>&lt;h2&gt;</code> size.</p>
 <div class="bd-example-snippet bd-code-snippet">
   <div class="bd-example m-0 border-0">
     
@@ -750,7 +797,7 @@
 </div>
 
 <h3 id="switching-a-single-headings-font-without-a-wrapper">Switching a single heading&rsquo;s font without a wrapper</h3>
-<p>Heading font-family reads a shared <code>--az-heading-font-family</code> custom property — the same one <code>.az-headings-serif</code> sets on a container and <code>.az-headings-mixed</code> sets on its <code>h1</code>–<code>h3</code>/<code>.h1</code>–<code>.h3</code> descendants above. Setting it directly on one heading works the same way, for a one-off case that doesn&rsquo;t need a wrapping element or a new utility class.</p>
+<p>Heading font-family reads a shared <code>--az-heading-font-family</code> custom property — the same one <code>.az-headings-serif</code> sets on a container and <code>.az-headings-mixed</code> sets on its <code>h1</code>–<code>h3</code>/<code>.h1</code>–<code>.h3</code> descendants above. Setting it directly on one heading works the same way, for a one-off case that doesn&rsquo;t need a wrapping element or a new utility class. This changes only the font: the heading keeps the Proxima Nova sizes, because the Garamond Premier Pro sizes come from the <code>.az-headings-serif</code> and <code>.az-headings-mixed</code> containers.</p>
 <div class="bd-example-snippet bd-code-snippet">
   <div class="bd-example m-0 border-0">
     
@@ -809,7 +856,7 @@
 <p>Display headings are customizable via two variables, <code>$display-font-family</code> and <code>$display-font-style</code>.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_variables.scss">scss/_variables.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_variables.scss">scss/_variables.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -1356,7 +1403,7 @@
 <p>Headings have some dedicated variables for sizing and spacing.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_variables.scss">scss/_variables.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_variables.scss">scss/_variables.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -1372,7 +1419,7 @@
 <p>Miscellaneous typography elements covered here and in <a href="/arizona-bootstrap/v5/docs/5.3/content/reboot/">Reboot</a> also have dedicated variables.</p>
 <div class="bd-example-snippet bd-code-snippet bd-file-ref">
     <div class="d-flex align-items-center highlight-toolbar ps-3 pe-2 py-1 border-bottom">
-      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.0/scss/_variables.scss">scss/_variables.scss</a>
+      <a class="font-monospace link-secondary link-underline-secondary link-underline-opacity-0 link-underline-opacity-100-hover small" href="https://github.com/az-digital/arizona-bootstrap/blob/v5.3.1/scss/_variables.scss">scss/_variables.scss</a>
       <div class="d-flex ms-auto">
         <button type="button" class="btn-clipboard mt-0 me-0" title="Copy to clipboard">
           <svg class="bi" aria-hidden="true"><use xlink:href="#clipboard"/></svg>
@@ -1465,7 +1512,7 @@
           <li class="mb-2">Arizona Bootstrap is &copy; 2025 The Arizona Board of Regents on behalf of <a href="https://www.arizona.edu/">The University of Arizona</a>.</li>
           <li class="mb-2">Designed and built by members of the <a href="https://github.com/orgs/az-digital/people">Arizona Digital team</a>.</li>
           <li class="mb-2">Code licensed <a href="https://github.com/az-digital/arizona-bootstrap/blob/main/LICENSE" target="_blank" rel="license noopener">MIT</a>, docs <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="license noopener">CC BY 3.0</a>.</li>
-          <li class="mb-2">Currently v5.3.0.</li>
+          <li class="mb-2">Currently v5.3.1.</li>
         </ul>
       </div>
       <div class="col-6 col-lg-2 offset-lg-1 mb-3">
