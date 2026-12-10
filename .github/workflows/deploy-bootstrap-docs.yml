@@ -171,7 +171,7 @@ jobs:
             echo "::error::Invalid static documentation artifact"
             exit 1
           fi
-          rsync --recursive --delete "${source:?}/" "${AZ_DEPLOY_DIR:?}/"
+          rsync --recursive --delete --filter="P /docs/*.*/" "${source:?}/" "${AZ_DEPLOY_DIR:?}/"
 
       - name: Commit and push
         run: |
@@ -189,6 +189,17 @@ jobs:
             echo "$outside"
             exit 1
           fi
+          # Never delete files from another minor version's docs.
+          version_rest="${AZ_BOOTSTRAP_VERSION#*.}"
+          minor="${AZ_BOOTSTRAP_VERSION%%.*}.${version_rest%%.*}"
+          git diff --cached --no-renames --name-only --diff-filter=D -z -- "${AZ_DEPLOY_DIR}/docs/" |
+            while IFS= read -r -d '' file; do
+              relative="${file#"${AZ_DEPLOY_DIR}/docs/"}"
+              if [[ "$relative" =~ ^([0-9]+\.[0-9]+)/ ]] && [ "${BASH_REMATCH[1]}" != "$minor" ]; then
+                echo "::error::Refusing to delete docs for another minor version: $file"
+                exit 1
+              fi
+            done
           git commit -m "Arizona Bootstrap documentation updates for ${AZ_BOOTSTRAP_VERSION}"
           # Storybook and the other major version can push to the same branch.
           for attempt in 1 2 3 4 5; do
